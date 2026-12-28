@@ -238,10 +238,9 @@ var AutoMapperJs;
             return mapping.mapItemFunction(mapping, sourceObject, _super.prototype.createDestinationObject.call(this, mapping.destinationTypeClass));
         };
         AutoMapper.prototype.mapArray = function (mapping, sourceArray) {
-            var destinationArray = _super.prototype.handleArray.call(this, mapping, sourceArray, function (sourceObject, destinationObject) {
-                mapping.mapItemFunction(mapping, sourceObject, destinationObject);
+            return _super.prototype.handleArray.call(this, mapping, sourceArray, function (sourceObject, destinationObject, setResult) {
+                setResult(mapping.mapItemFunction(mapping, sourceObject, destinationObject));
             });
-            return destinationArray;
         };
         AutoMapper.prototype.mapItem = function (mapping, sourceObject, destinationObject) {
             var _this = this;

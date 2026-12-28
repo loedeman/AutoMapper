@@ -35,17 +35,21 @@ var AutoMapperJs;
         AutoMapperBase.prototype.handleArray = function (mapping, sourceArray, itemFunc) {
             var arrayLength = sourceArray.length;
             var destinationArray = new Array(sourceArray.length);
-            for (var index = 0; index < arrayLength; index++) {
+            var _loop_1 = function (index) {
                 var sourceObject = sourceArray[index];
-                var destinationObject = void 0;
                 if (sourceObject === null || sourceObject === undefined) {
-                    destinationObject = sourceObject;
+                    destinationArray[index] = sourceObject;
                 }
                 else {
-                    destinationObject = this.createDestinationObject(mapping.destinationTypeClass);
-                    itemFunc(sourceObject, destinationObject);
+                    var destinationObject = this_1.createDestinationObject(mapping.destinationTypeClass);
+                    itemFunc(sourceObject, destinationObject, function (result) {
+                        destinationArray[index] = result;
+                    });
                 }
-                destinationArray[index] = destinationObject;
+            };
+            var this_1 = this;
+            for (var index = 0; index < arrayLength; index++) {
+                _loop_1(index);
             }
             return destinationArray;
         };

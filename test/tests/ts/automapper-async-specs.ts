@@ -202,6 +202,22 @@ module AutoMapperJs {
             });
         });
 
+        it('should preserve array order when converters finish out of order', (done: () => void) => {
+            automapper.createMap('asyncArraySource', 'asyncArrayTarget')
+                .convertUsing((opts: IResolutionContext, cb: IMapCallback): void => {
+                    if (opts.sourceValue === 1) {
+                        setTimeout(() => cb(0), 5);
+                    } else {
+                        cb(2);
+                    }
+                });
+
+            automapper.mapAsync('asyncArraySource', 'asyncArrayTarget', [1, null, 2], (result: any) => {
+                expect(result).toEqual([0, null, 2]);
+                done();
+            });
+        });
+
         it('should asynchronously map an array', (done: () => void) => {
             // arrange
             var arrA = [{ prop1: 'From A', prop2: 'From A too' }];
