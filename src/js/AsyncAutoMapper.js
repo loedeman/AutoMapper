@@ -74,9 +74,10 @@ var AutoMapperJs;
          */
         AsyncAutoMapper.prototype.mapArray = function (mapping, sourceArray, callback) {
             var callbacksToGo = 0;
-            var destinationArray = _super.prototype.handleArray.call(this, mapping, sourceArray, function (sourceObject, destinationObject) {
+            var destinationArray = _super.prototype.handleArray.call(this, mapping, sourceArray, function (sourceObject, destinationObject, setResult) {
                 callbacksToGo++;
                 mapping.mapItemFunction(mapping, sourceObject, destinationObject, function (result) {
+                    setResult(result);
                     callbacksToGo--;
                 });
             });

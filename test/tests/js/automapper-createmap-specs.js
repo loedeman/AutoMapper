@@ -380,6 +380,17 @@ var AutoMapperJs;
             // assert
             expect(objB.propA).toEqual(objA.propA + ' (convertUsing with a class definition)');
         });
+        it('should keep the objects returned by a type converter when mapping an array', function () {
+            var source = [{ propA: 'first' }, null, undefined, { propA: 'last' }];
+            automapper.createMap('arraySource', 'arrayTarget').convertUsing(CustomTypeConverterDefinition);
+            var result = automapper.map('arraySource', 'arrayTarget', source);
+            expect(result).toEqual([
+                { propA: 'first (convertUsing with a class definition)' },
+                null,
+                undefined,
+                { propA: 'last (convertUsing with a class definition)' }
+            ]);
+        });
         it('should be able to use convertUsing to map an object with a custom type resolver instance', function () {
             // arrange
             // NOTE BL The CustomTypeConverter class definition is defined at the bottom, since TypeScript

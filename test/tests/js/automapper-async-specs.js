@@ -165,6 +165,21 @@ var AutoMapperJs;
                 done();
             });
         });
+        it('should preserve array order when converters finish out of order', function (done) {
+            automapper.createMap('asyncArraySource', 'asyncArrayTarget')
+                .convertUsing(function (opts, cb) {
+                if (opts.sourceValue === 1) {
+                    setTimeout(function () { return cb(0); }, 5);
+                }
+                else {
+                    cb(2);
+                }
+            });
+            automapper.mapAsync('asyncArraySource', 'asyncArrayTarget', [1, null, 2], function (result) {
+                expect(result).toEqual([0, null, 2]);
+                done();
+            });
+        });
         it('should asynchronously map an array', function (done) {
             // arrange
             var arrA = [{ prop1: 'From A', prop2: 'From A too' }];

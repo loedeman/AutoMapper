@@ -46,22 +46,21 @@ module AutoMapperJs {
             return sourceObject instanceof Array;
         }
 
-        protected handleArray(mapping: IMapping, sourceArray: Array<any>, itemFunc: (sourceObject: any, destinationObject: any) => void): Array<any> {
+        protected handleArray(mapping: IMapping, sourceArray: Array<any>, itemFunc: (sourceObject: any, destinationObject: any, setResult: IMapCallback) => void): Array<any> {
             var arrayLength = sourceArray.length;
             var destinationArray = new Array<any>(sourceArray.length);
 
             for (let index = 0; index < arrayLength; index++) {
                 let sourceObject = sourceArray[index];
-                let destinationObject: any;
 
                 if (sourceObject === null || sourceObject === undefined) {
-                    destinationObject = sourceObject;
+                    destinationArray[index] = sourceObject;
                 } else {
-                    destinationObject = this.createDestinationObject(mapping.destinationTypeClass);
-                    itemFunc(sourceObject, destinationObject);
+                    let destinationObject = this.createDestinationObject(mapping.destinationTypeClass);
+                    itemFunc(sourceObject, destinationObject, (result: any): void => {
+                        destinationArray[index] = result;
+                    });
                 }
-
-                destinationArray[index] = destinationObject;
             }
 
             return destinationArray;

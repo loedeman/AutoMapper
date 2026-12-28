@@ -277,10 +277,9 @@ module AutoMapperJs {
         }
 
         private mapArray(mapping: IMapping, sourceArray: Array<any>): Array<any> {
-            var destinationArray = super.handleArray(mapping, sourceArray, (sourceObject: any, destinationObject: any) => {
-                (<IMapItemFunction>mapping.mapItemFunction)(mapping, sourceObject, destinationObject);
+            return super.handleArray(mapping, sourceArray, (sourceObject: any, destinationObject: any, setResult: IMapCallback) => {
+                setResult((<IMapItemFunction>mapping.mapItemFunction)(mapping, sourceObject, destinationObject));
             });
-            return destinationArray;
         }
 
         private mapItem(mapping: IMapping, sourceObject: any, destinationObject: any): void {

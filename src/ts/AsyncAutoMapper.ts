@@ -83,9 +83,10 @@ module AutoMapperJs {
         private mapArray(mapping: IMapping, sourceArray: Array<any>, callback: IMapCallback): void {
             var callbacksToGo = 0;
 
-            var destinationArray = super.handleArray(mapping, sourceArray, (sourceObject: any, destinationObject: any) => {
+            var destinationArray = super.handleArray(mapping, sourceArray, (sourceObject: any, destinationObject: any, setResult: IMapCallback) => {
                 callbacksToGo++;
                 (<IAsyncMapItemFunction>mapping.mapItemFunction)(mapping, sourceObject, destinationObject, (result: any): void => {
+                    setResult(result);
                     callbacksToGo--;
                 });
             });
